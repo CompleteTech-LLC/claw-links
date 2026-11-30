@@ -73,7 +73,7 @@ The launcher now treats manifest-declared support files as required. If a listed
 
 The first non-stub Windows browser artifact should be a portable `.zip` containing a runnable Firefox-derived browser directory, not a Windows installer-only payload.
 
-The expected archive shape and installed layout are defined in [docs/windows-bundle-artifact.md](/Users/timot/Documents/projects/discord-link/docs/windows-bundle-artifact.md).
+The expected archive shape and installed layout are defined in [docs/windows-bundle-artifact.md](windows-bundle-artifact.md).
 
 That contract standardizes:
 

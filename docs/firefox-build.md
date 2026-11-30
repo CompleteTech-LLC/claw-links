@@ -96,7 +96,7 @@ For our purposes, the release pipeline should produce:
 
 The launcher project should treat the browser runtime as a versioned embedded dependency, not a system browser assumption.
 
-For Windows specifically, the first real browser artifact contract is a portable `.zip` archive that expands to a runnable browser directory and is then installed by [packaging/windows/Install-WindowsBrowserBundle.ps1](/Users/timot/Documents/projects/discord-link/packaging/windows/Install-WindowsBrowserBundle.ps1). The expected artifact shape is documented in [docs/windows-bundle-artifact.md](/Users/timot/Documents/projects/discord-link/docs/windows-bundle-artifact.md).
+For Windows specifically, the first real browser artifact contract is a portable `.zip` archive that expands to a runnable browser directory and is then installed by [packaging/windows/Install-WindowsBrowserBundle.ps1](../packaging/windows/Install-WindowsBrowserBundle.ps1). The expected artifact shape is documented in [docs/windows-bundle-artifact.md](windows-bundle-artifact.md).
 
 ## Build policy for this project
 

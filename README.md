@@ -2,14 +2,18 @@
 
 # Claw Links
 
-`Claw Links` is a cross-platform launcher for opening Discord links in a managed, hardened Firefox lane instead of the user's normal browser session.
+Claw Links opens Discord links in a dedicated Firefox-based browser profile. The repository contains a .NET launcher, a profile bootstrapper, Firefox policy configuration, and Windows packaging scripts. The browser bundle is supplied separately. Windows has a local stub smoke test, and macOS and Linux are documented target platforms.
 
-The current repo scaffold focuses on:
+## Start here
 
-- architecture for Windows, macOS, and Linux
-- self-building Firefox from upstream Mozilla source
-- licensing, trademark, and redistribution constraints
-- a baseline Firefox enterprise policy set for the managed browser install
+With the .NET 10 SDK, build and test the launcher from the repository root:
+
+```sh
+dotnet build discord-link.sln
+dotnet test discord-link.sln
+```
+
+On Windows, follow the [stub artifact documentation](docs/windows-bundle-artifact.md) to exercise the packaging and launch path. See the [current roadmap](docs/todo.md) for remaining platform and release work.
 
 ## Direction
 
@@ -29,14 +33,12 @@ Why Firefox:
 
 ## Repo layout
 
-- [docs/architecture.md](docs/architecture.md)
-- [docs/browser-bundle-layout.md](docs/browser-bundle-layout.md)
-- [docs/firefox-build.md](docs/firefox-build.md)
-- [docs/licensing-and-redistribution.md](docs/licensing-and-redistribution.md)
-- [docs/windows-bundle-artifact.md](docs/windows-bundle-artifact.md)
-- [config/firefox/policies.json](config/firefox/policies.json)
-- `src/ClawLinks.Launcher/` - .NET launcher CLI scaffold
-- `tests/ClawLinks.Launcher.Tests/` - launcher unit tests
+- [Architecture and threat model](docs/architecture.md)
+- [Bundle layout and manifest fields](docs/browser-bundle-layout.md)
+- [Firefox build plan](docs/firefox-build.md) and [redistribution notes](docs/licensing-and-redistribution.md)
+- [Versioned Windows bundle contract](docs/windows-bundle-artifact.md)
+- [Firefox policy configuration](config/firefox/policies.json)
+- [Launcher source](src/ClawLinks.Launcher/) and [unit tests](tests/ClawLinks.Launcher.Tests/)
 
 ## Current product shape
 
