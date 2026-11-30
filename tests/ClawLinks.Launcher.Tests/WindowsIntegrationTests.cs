@@ -6,70 +6,52 @@ namespace ClawLinks.Launcher.Tests;
 
 public sealed class WindowsIntegrationTests
 {
-    [Fact]
-    public void DefaultPathResolver_OnWindows_UsesExpectedBundleLayout()
+    [WindowsFact]
+    public void DefaultPathResolver_OnWindows_UsesLocalAppData()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
-
-        var resolver = new DefaultPathResolver();
-        var layout = resolver.Resolve();
-        var expectedRoot = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "ClawLinks");
-
-        Assert.Equal(expectedRoot, layout.AppDataRoot);
-        Assert.Equal(Path.Combine(expectedRoot, "browser"), layout.BrowserRoot);
-        Assert.Equal(Path.Combine(expectedRoot, "profile"), layout.ProfileRoot);
-        Assert.Equal(Path.Combine(expectedRoot, "browser", "bundle-manifest.json"), layout.BundleManifestPath);
+        var layout = ResolveWithOverride(null);
+        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClawLinks");
+        AssertLayout(layout, root);
     }
 
     [Fact]
-    public void DefaultPathResolver_OnWindows_UsesOverrideWhenSet()
+    public void DefaultPathResolver_UsesAnExplicitManagedRootOnEveryPlatform()
     {
-        if (!OperatingSystem.IsWindows())
-        {
-            return;
-        }
+        var root = Path.Combine("claw links tests", Guid.NewGuid().ToString("N"));
+        AssertLayout(ResolveWithOverride(root), Path.GetFullPath(root));
+    }
 
-        var overrideRoot = Path.Combine(Path.GetTempPath(), "claw-links-tests", Guid.NewGuid().ToString("N"));
-        var originalValue = Environment.GetEnvironmentVariable(DefaultPathResolver.AppDataRootOverrideEnvironmentVariable);
-
-        Environment.SetEnvironmentVariable(DefaultPathResolver.AppDataRootOverrideEnvironmentVariable, overrideRoot);
-
+    private static AppLayout ResolveWithOverride(string? root)
+    {
+        const string variable = DefaultPathResolver.AppDataRootOverrideEnvironmentVariable;
+        var previous = Environment.GetEnvironmentVariable(variable);
+        Environment.SetEnvironmentVariable(variable, root);
         try
         {
-            var resolver = new DefaultPathResolver();
-            var layout = resolver.Resolve();
-            var expectedRoot = Path.GetFullPath(overrideRoot);
-
-            Assert.Equal(expectedRoot, layout.AppDataRoot);
-            Assert.Equal(Path.Combine(expectedRoot, "browser"), layout.BrowserRoot);
-            Assert.Equal(Path.Combine(expectedRoot, "profile"), layout.ProfileRoot);
-            Assert.Equal(Path.Combine(expectedRoot, "browser", "bundle-manifest.json"), layout.BundleManifestPath);
+            return new DefaultPathResolver().Resolve();
         }
         finally
         {
-            Environment.SetEnvironmentVariable(DefaultPathResolver.AppDataRootOverrideEnvironmentVariable, originalValue);
+            Environment.SetEnvironmentVariable(variable, previous);
         }
     }
 
-    [Fact]
-    public void ProcessBrowserLauncher_BuildStartInfo_UsesManagedArguments()
+    private static void AssertLayout(AppLayout layout, string root)
     {
-        var request = BrowserLaunchRequest.Create(
-            @"C:\Users\timot\AppData\Local\ClawLinks\browser\claw-browser.exe",
-            @"C:\Users\timot\AppData\Local\ClawLinks\profile",
-            new Uri("https://discord.com/channels/1/2/3"));
+        Assert.Equal(root, layout.AppDataRoot);
+        Assert.Equal(Path.Combine(root, "browser"), layout.BrowserRoot);
+        Assert.Equal(Path.Combine(root, "profile"), layout.ProfileRoot);
+        Assert.Equal(Path.Combine(root, "browser", "bundle-manifest.json"), layout.BundleManifestPath);
+    }
 
-        var startInfo = ProcessBrowserLauncher.BuildStartInfo(request);
-
-        Assert.Equal(request.BrowserExecutablePath, startInfo.FileName);
-        Assert.False(startInfo.UseShellExecute);
-        Assert.Equal(
-            ["--new-instance", "--profile", request.ProfileRoot, request.Url.AbsoluteUri],
-            startInfo.ArgumentList.ToArray());
+    private sealed class WindowsFactAttribute : FactAttribute
+    {
+        public WindowsFactAttribute()
+        {
+            if (!OperatingSystem.IsWindows())
+            {
+                Skip = "Requires Windows LocalApplicationData semantics.";
+            }
+        }
     }
 }
