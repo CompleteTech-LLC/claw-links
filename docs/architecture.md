@@ -107,7 +107,7 @@ The baseline policy set for this project should include:
 - `EnableTrackingProtection` set to strict and locked
 - `ExtensionSettings` with `*` blocked by default
 
-The checked-in baseline lives at [config/firefox/policies.json](/Users/timot/Documents/projects/discord-link/config/firefox/policies.json).
+The checked-in baseline lives at [config/firefox/policies.json](../config/firefox/policies.json).
 
 ## Extension strategy
 
