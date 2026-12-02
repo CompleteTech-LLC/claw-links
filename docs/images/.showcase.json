@@ -1,0 +1,82 @@
+{
+ "outputs": {
+  "README.md": {
+   "bytes": 8277,
+   "fingerprint": "768210e1dc8ca87fd818fe8d6418165db91bc4777818446096bbb66020aab29e",
+   "repository_id": 1197545832,
+   "sha256": "030b1b48ed59907bf558899d0c09824039fdecaa8eab20aae84820142d381bb6",
+   "staged_description": {
+    "live_description_sha256": "a8af410a9b218106458fb0beea632845a8c226e51535191d425abec4ddd63071",
+    "sha256": "34deffbab70817f9aa843ab42e0a60a514034eae4d1f04bebaa0832f3339a28e",
+    "text": "Manage Claw Links using its configuration files and documentation."
+   },
+   "tagline_sha256": "dbee7bda151827e3943ab28a52ef7573363274bd65e846ebbdf094334ea9ada3"
+  },
+  "banner.png": {
+   "bytes": 58436,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      61.8,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "C#"
+    },
+    {
+     "box": [
+      593.8,
+      257.9,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      685.9,
+      257.9,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "629859abfde51fb4a7d9fde63a362e8aecc323e71a7d4b5c23211be01694c9c5",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1197545832,
+   "scale": 1,
+   "sha256": "8e8f5fe105beaa068e48d5167eff6fd5c066876aef0e7027c2bf870b99f8bf65",
+   "staged_description": {
+    "live_description_sha256": "a8af410a9b218106458fb0beea632845a8c226e51535191d425abec4ddd63071",
+    "sha256": "34deffbab70817f9aa843ab42e0a60a514034eae4d1f04bebaa0832f3339a28e",
+    "text": "Manage Claw Links using its configuration files and documentation."
+   }
+  },
+  "card.svg": {
+   "bytes": 21665,
+   "fingerprint": "629859abfde51fb4a7d9fde63a362e8aecc323e71a7d4b5c23211be01694c9c5",
+   "repository_id": 1197545832,
+   "sha256": "ae73a116da92b9e1a063f48452867c80406db76a887a272866797af29a0e4ad0",
+   "staged_description": {
+    "live_description_sha256": "a8af410a9b218106458fb0beea632845a8c226e51535191d425abec4ddd63071",
+    "sha256": "34deffbab70817f9aa843ab42e0a60a514034eae4d1f04bebaa0832f3339a28e",
+    "text": "Manage Claw Links using its configuration files and documentation."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
